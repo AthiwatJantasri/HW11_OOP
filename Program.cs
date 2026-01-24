@@ -41,9 +41,6 @@ abstract class Animal : IAnimalBehavior
     public override bool Equals(object? obj)
         => obj is Animal a && color == a.color && size == a.size;
 
-    public override int GetHashCode()
-        => HashCode.Combine(color, size);
-
     public abstract void Sound();
     public abstract void Eat();
 }
@@ -186,3 +183,4 @@ class Program
         Console.WriteLine(dog1 is Animal);
     }
 }
+
