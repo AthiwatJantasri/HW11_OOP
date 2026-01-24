@@ -174,7 +174,7 @@ class Program
         ThaiRidgeBack dog1 = new(Color.BROWN, Size.MEDIUM, 5, true, "Thailand");
         ThaiRidgeBack dog2 = new(Color.BROWN, Size.MEDIUM, 5, true, "Thailand");
 
-        ((IAnimal)dog1).PrintInfo(); // ✔ ถูกต้องตาม C#
+        ((IAnimal)dog1).PrintInfo();
         dog1.Run();
         dog1.Bark();
 
@@ -185,4 +185,5 @@ class Program
         Console.WriteLine(dog1 is Aves);
     }
 }
+
 
