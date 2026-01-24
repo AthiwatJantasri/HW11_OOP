@@ -1,6 +1,6 @@
 // Enum ประกาศบรรทัดเดียวจบ
-enum Color { BLACK, WHITE, GREY, BROWN, RED, BLUE }
-enum Size { SMALL, MEDIUM, LARGE }
+enum Color { BLACK, WHITE, GREY, BROWN, DARK_BROWN, BLACK_STRIPES, WHITE_STRIPES }
+enum Size { SMALL, MEDIUM, LARGE, HUGE }
 
 // --- 1. Interfaces ---
 interface AnimalBehavior {
@@ -169,3 +169,4 @@ public class Main {
         System.out.println(bird instanceof Flyinterface);  // true
     }
 }
+
