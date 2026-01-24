@@ -1,49 +1,24 @@
-import java.util.Objects;
+// Enum ประกาศบรรทัดเดียวจบ
+enum Color { BLACK, WHITE, GREY, BROWN, RED, BLUE }
+enum Size { SMALL, MEDIUM, LARGE }
 
-// ====================== ENUMS ======================
-enum Color {
-    BLACK, WHITE, GREY, BROWN, DARK_BROWN, BLACK_STRIPES, WHITE_STRIPES
-}
-
-enum Size {
-    SMALL, MEDIUM, LARGE, HUGE
-}
-
-// ====================== INTERFACES (ข้อ 1.1, 1.2) ======================
-
-// 1.1 ปรับ method พื้นฐาน sound, eat ให้อยู่ใน Interface
+// --- 1. Interfaces ---
 interface AnimalBehavior {
     void sound();
     void eat();
-    
-    // Getter เพื่อใช้ใน default method
     Color getColor();
     Size getSize();
 
-    // 1.2 กำหนด printInfo เป็น default method
     default void printInfo() {
-        System.out.println("--- Info (Default Method) ---");
-        System.out.println("Color: " + getColor());
-        System.out.println("Size: " + getSize());
+        System.out.println("Info [Color: " + getColor() + ", Size: " + getSize() + "]");
     }
 }
 
-// แยก Interface ตามการเคลื่อนที่ (ตาม Method ใน Diagram)
-interface RunnableBehavior {
-    void run();
-}
+interface Runinterface { void run(); }
+interface Flyinterface { void fly(); }
+interface Swiminterface { void swimming(); }
 
-interface FlyableBehavior {
-    void fly(); // ตาม PDF ใช้ fly()
-}
-
-interface SwimmableBehavior {
-    void swimming(); // ตาม PDF ใช้ swimming()
-}
-
-// ====================== PARENT CLASS ======================
-
-[cite_start]// ** Abstract แค่ Animal ตามคำสั่ง ** [cite: 11]
+// --- 2. Abstract Class ---
 abstract class Animal implements AnimalBehavior {
     protected Color color;
     protected Size size;
@@ -53,202 +28,144 @@ abstract class Animal implements AnimalBehavior {
         this.size = size;
     }
 
-    // Implement getter เพื่อให้ Interface เรียกใช้ได้
-    @Override public Color getColor() { return color; }
-    @Override public Size getSize() { return size; }
+    public Color getColor() { return color; }
+    public Size getSize() { return size; }
 
-    // 1.3 Override toString
-    @Override
     public String toString() {
-        return this.getClass().getSimpleName() + " [Color=" + color + ", Size=" + size + "]";
+        return getClass().getSimpleName() + " (Color=" + color + ", Size=" + size + ")";
     }
 
-    // 1.6 Override equals
-    @Override
+    // equals แบบง่ายสุดๆ เช็คแค่สีกับขนาด
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Animal other = (Animal) obj;
+        Animal other = (Animal) obj; // แปลงร่าง obj เป็น Animal ก่อน
         return this.color == other.color && this.size == other.size;
     }
 }
 
-// ====================== LEVEL 1: MAMMALIA, AVES, OSTEICHTHYES ======================
-
-[cite_start]// Mammalia ไม่เป็น Abstract (ตามคำสั่ง Abstract แค่ Animal) [cite: 7]
-class Mammalia extends Animal implements RunnableBehavior {
-    protected int numberBabies; [cite_start]// [cite: 8]
-
+// --- 3. Class Level 1 ---
+class Mammalia extends Animal implements Runinterface {
+    protected int numberBabies;
     public Mammalia(Color color, Size size, int numberBabies) {
         super(color, size);
         this.numberBabies = numberBabies;
     }
-
-    @Override
-    public void sound() { System.out.println("Mammal sound"); } // ต้อง implement เพราะคลาสไม่ abstract
-    @Override
+    public void sound() { System.out.println("Mammal sound"); }
     public void eat() { System.out.println("Mammal eats"); }
-
-    @Override
-    [cite_start]public void run() { // [cite: 9]
-        System.out.println("Action: Running");
-    }
+    public void run() { System.out.println("Action: Running"); }
 }
 
-[cite_start]// Aves ไม่เป็น Abstract [cite: 19]
-class Aves extends Animal implements FlyableBehavior {
-    public Aves(Color color, Size size) {
-        super(color, size);
-    }
-
-    @Override
+class Aves extends Animal implements Flyinterface {
+    public Aves(Color color, Size size) { super(color, size); }
     public void sound() { System.out.println("Bird sound"); }
-    @Override
     public void eat() { System.out.println("Bird eats"); }
-
-    @Override
-    [cite_start]public void fly() { // [cite: 18]
-        System.out.println("Action: Flying");
-    }
+    public void fly() { System.out.println("Action: Flying"); }
 }
 
-[cite_start]// Osteichthyes ไม่เป็น Abstract [cite: 22]
-class Osteichthyes extends Animal implements SwimmableBehavior {
-    public Osteichthyes(Color color, Size size) {
-        super(color, size);
-    }
-
-    @Override
+class Osteichthyes extends Animal implements Swiminterface {
+    public Osteichthyes(Color color, Size size) { super(color, size); }
     public void sound() { System.out.println("Fish sound"); }
-    @Override
     public void eat() { System.out.println("Fish eats"); }
-
-    @Override
-    [cite_start]public void swimming() { // [cite: 25]
-        System.out.println("Action: Swimming");
-    }
+    public void swimming() { System.out.println("Action: Swimming"); }
 }
 
-// ====================== LEVEL 2: DOG, BIRD, FISH ======================
-
-[cite_start]class Dog extends Mammalia { // [cite: 40]
-    protected boolean fierce; [cite_start]// [cite: 42]
-
+// --- 4. Class Level 2 ---
+class Dog extends Mammalia {
+    protected boolean fierce;
     public Dog(Color color, Size size, int numberBabies, boolean fierce) {
         super(color, size, numberBabies);
         this.fierce = fierce;
     }
-
-    [cite_start]// operations ของ Dog [cite: 44, 45]
     public void bark() { System.out.println("Dog Barks!"); }
     public void bite() { System.out.println("Dog Bites!"); }
-
-    @Override
     public void sound() { System.out.println("Wolf wolf"); }
-    @Override
     public void eat() { System.out.println("Eating Bones"); }
 }
 
-[cite_start]class Bird extends Aves { // [cite: 46]
-    protected String egg; [cite_start]// [cite: 49]
-
+class Bird extends Aves {
+    protected String egg;
     public Bird(Color color, Size size, String egg) {
         super(color, size);
         this.egg = egg;
     }
-    
-    @Override public void sound() { System.out.println("Chip chip"); }
-    @Override public void eat() { System.out.println("Eating Worms"); }
+    public void sound() { System.out.println("Chip chip"); }
+    public void eat() { System.out.println("Eating Worms"); }
 }
 
-[cite_start]class Fish extends Osteichthyes { // [cite: 47]
-    protected String waterGroup; [cite_start]// [cite: 51]
-
+class Fish extends Osteichthyes {
+    protected String waterGroup;
     public Fish(Color color, Size size, String waterGroup) {
         super(color, size);
         this.waterGroup = waterGroup;
     }
-
-    @Override public void sound() { System.out.println("Pop pop"); }
-    @Override public void eat() { System.out.println("Eating Small Fish"); }
+    public void sound() { System.out.println("Pop pop"); }
+    public void eat() { System.out.println("Eating Small Fish"); }
 }
 
-// ====================== LEVEL 3: SPECIFIC SPECIES ======================
-
-[cite_start]class ThaiRidgeBack extends Dog { // [cite: 52]
-    protected String origin; [cite_start]// [cite: 58]
+// --- 5. Class Level 3 (Specie Specific) ---
+class ThaiRidgeBack extends Dog {
+    protected String origin;
 
     public ThaiRidgeBack(Color color, Size size, int numberBabies, boolean fierce, String origin) {
         super(color, size, numberBabies, fierce);
         this.origin = origin;
     }
 
-    @Override
-    [cite_start]public String toString() { // [cite: 65]
-        return "ThaiRidgeBack [Origin=" + origin + ", Fierce=" + fierce + ", Color=" + color + "]";
+    public String toString() {
+        return "ThaiRidgeBack (Origin=" + origin + ", Color=" + color + ")";
     }
     
-    // Override Equals ให้เช็คถึง origin (1.6)
-    @Override
+    // Override equals แบบง่ายที่สุด ตามสั่ง: ไม่ใช้ if ไม่ใช้ super
     public boolean equals(Object obj) {
-        if (!super.equals(obj)) return false;
-        ThaiRidgeBack other = (ThaiRidgeBack) obj;
-        return Objects.equals(this.origin, other.origin);
+        // 1. แปลง object ที่รับมาเป็น ThaiRidgeBack
+        ThaiRidgeBack other = (ThaiRidgeBack) obj; 
+        
+        // 2. เปรียบเทียบ origin และ color ตรงๆ จบ
+        return this.origin.equals(other.origin) && this.color == other.color;
     }
 }
 
-[cite_start]class HummingBird extends Bird { // [cite: 53]
-    // ไม่มี attribute เพิ่มเติมใน diagram แต่สืบทอด Bird
-    public HummingBird(Color color, Size size, String egg) {
-        super(color, size, egg);
-    }
+class HummingBird extends Bird {
+    public HummingBird(Color color, Size size, String egg) { super(color, size, egg); }
 }
 
-[cite_start]class AngelFish extends Fish { // [cite: 54]
-    protected String location; [cite_start]// [cite: 59]
-
+class AngelFish extends Fish {
+    protected String location;
     public AngelFish(Color color, Size size, String waterGroup, String location) {
         super(color, size, waterGroup);
         this.location = location;
     }
-
-    @Override
     public String toString() {
-        return "AngelFish [Location=" + location + ", Water=" + waterGroup + "]";
+        return "AngelFish (Location=" + location + ", Water=" + waterGroup + ")";
     }
 }
 
-// ====================== MAIN CLASS ======================
-
+// --- 6. Main Class ---
 public class Main {
     public static void main(String[] args) {
-        // 1.4 สร้าง Instance
         ThaiRidgeBack dog1 = new ThaiRidgeBack(Color.BROWN, Size.MEDIUM, 5, true, "Thailand");
         ThaiRidgeBack dog2 = new ThaiRidgeBack(Color.BROWN, Size.MEDIUM, 5, true, "Thailand");
         HummingBird bird = new HummingBird(Color.WHITE, Size.SMALL, "Tiny Egg");
         AngelFish fish = new AngelFish(Color.GREY, Size.SMALL, "Saltwater", "Pacific Ocean");
 
-        System.out.println("=== 1.2 Default Method & Interfaces ===");
+        System.out.println("--- 1.2 Info & Actions ---");
         dog1.printInfo();
-        dog1.run();      // เรียกผ่าน Interface RunnableBehavior -> Mammalia
-        dog1.bark();     // เรียก method ของ Dog
+        dog1.run();
+        dog1.bark();
+        bird.fly();
+        fish.swimming();
+
+        System.out.println("\n--- 1.3 toString ---");
+        System.out.println(dog1);
+        System.out.println(bird);
+        System.out.println(fish);
+
+        System.out.println("\n--- 1.6 Equality & InstanceOf (Result: true/false) ---");
         
-        bird.printInfo();
-        bird.fly();      // เรียกผ่าน Interface FlyableBehavior -> Aves
+        // เปรียบเทียบความเท่ากัน (Equals)
+        System.out.println(dog1.equals(dog2)); // true
 
-        fish.swimming(); // เรียกผ่าน Interface SwimmableBehavior -> Osteichthyes
-
-        System.out.println("\n=== 1.3 toString Output ===");
-        System.out.println(dog1.toString());
-        System.out.println(bird.toString());
-        System.out.println(fish.toString());
-
-        System.out.println("\n=== 1.6 Equality & InstanceOf ===");
-        System.out.println("dog1 equals dog2? : " + dog1.equals(dog2)); // true
-
-        // ตรวจสอบ InstanceOf
-        System.out.println("dog1 is instance of Animal? : " + (dog1 instanceof Animal));
-        System.out.println("bird is instance of FlyableBehavior? : " + (bird instanceof FlyableBehavior));
-        System.out.println("fish is instance of Mammalia? : " + (fish instanceof Mammalia)); // false
+        // ตรวจสอบ Type (Instance Of)
+        System.out.println(dog1 instanceof Animal);        // true
+        System.out.println(bird instanceof Flyinterface);  // true
     }
 }
