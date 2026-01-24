@@ -5,7 +5,7 @@ enum Color { BLACK, WHITE, GREY, BROWN, DARK_BROWN, BLACK_STRIPES, WHITE_STRIPES
 enum Size { SMALL, MEDIUM, LARGE, HUGE }
 
 // ---------- Interfaces ----------
-interface IAnimalBehavior
+interface IAnimal
 {
     void Sound();
     void Eat();
@@ -21,7 +21,7 @@ interface IFly { void Fly(); }
 interface ISwim { void Swimming(); }
 
 // ---------- Abstract Class ----------
-abstract class Animal : IAnimalBehavior
+abstract class Animal : IAnimal
 {
     protected Color color;
     protected Size size;
@@ -174,13 +174,15 @@ class Program
         ThaiRidgeBack dog1 = new(Color.BROWN, Size.MEDIUM, 5, true, "Thailand");
         ThaiRidgeBack dog2 = new(Color.BROWN, Size.MEDIUM, 5, true, "Thailand");
 
-        ((IAnimalBehavior)dog1).PrintInfo(); // ✔ ถูกต้องตาม C#
+        ((IAnimal)dog1).PrintInfo(); // ✔ ถูกต้องตาม C#
         dog1.Run();
         dog1.Bark();
 
         Console.WriteLine(dog1);
         Console.WriteLine(dog1.Equals(dog2));
         Console.WriteLine(dog1 is Animal);
+        Console.WriteLine(dog1 is Mammalia);
+        Console.WriteLine(dog1 is Aves);
     }
 }
 
